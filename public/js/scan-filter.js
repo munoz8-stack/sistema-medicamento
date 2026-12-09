@@ -14,7 +14,7 @@
     class ScanFilter {
         constructor(opciones = {}) {
             this.confirmaciones = opciones.confirmaciones ?? 2;
-            this.ventanaConfirmacionMs = opciones.ventanaConfirmacionMs ?? 700;
+            this.ventanaConfirmacionMs = opciones.ventanaConfirmacionMs ?? 1200;
             this.pausaMs = opciones.pausaMs ?? 2000;
             this.ausenciaMs = opciones.ausenciaMs ?? Math.min(1000, Math.round((opciones.pausaMs ?? 2000) / 2));
             this.reiniciar();

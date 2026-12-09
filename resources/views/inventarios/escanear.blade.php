@@ -35,6 +35,7 @@
             <div class="controles-escaner">
                 <button class="btn btn-claro" id="btnPausa" type="button" disabled><x-icono n="pausa"/><span>Pausar</span></button>
                 <button class="btn btn-claro" id="btnLinterna" type="button" disabled><x-icono n="linterna"/>Linterna</button>
+                <button class="btn btn-claro" id="btnZoom" type="button" disabled>Zoom 1x</button>
                 <button class="btn btn-amarillo" id="btnDeshacer" type="button"><x-icono n="deshacer"/>Deshacer último</button>
             </div>
             <form id="formManual" class="buscador" autocomplete="off">
@@ -115,11 +116,13 @@
         @can('lotes.crear')
         <details id="loteNuevoBox"><summary class="btn btn-sm btn-texto"><x-icono n="mas" clase="icono-sm"/>Registrar un lote nuevo (requiere conexión)</summary>
             <form id="formLoteNuevo" style="margin-top:.6rem" novalidate>
+                <button type="button" class="btn btn-claro btn-bloque btn-camara-lote" data-leer-lote data-lote="loteNuevoNumero" data-vence="loteNuevoVence" data-fab="loteNuevoFab">
+                    <x-icono n="camara"/>Leer lote y vencimiento con la cámara</button>
                 <div class="fila-form">
-                    <div class="campo"><label class="req">Número de lote</label><input class="input mono" name="numero_lote" required maxlength="60" autocapitalize="characters"></div>
-                    <div class="campo"><label class="req">Vencimiento</label><input class="input" type="date" name="fecha_vencimiento" required></div>
+                    <div class="campo"><label class="req" for="loteNuevoNumero">Número de lote</label><input id="loteNuevoNumero" class="input mono" name="numero_lote" required maxlength="60" autocapitalize="characters"></div>
+                    <div class="campo"><label class="req" for="loteNuevoVence">Vencimiento</label><input id="loteNuevoVence" class="input" type="date" name="fecha_vencimiento" required></div>
                 </div>
-                <div class="campo"><label>Fabricación (opcional)</label><input class="input" type="date" name="fecha_fabricacion"></div>
+                <div class="campo"><label for="loteNuevoFab">Fabricación (opcional)</label><input id="loteNuevoFab" class="input" type="date" name="fecha_fabricacion"></div>
                 <div class="error-campo oculto" id="loteNuevoError"></div>
                 <button class="btn btn-verde btn-bloque" type="submit">Guardar lote y usarlo</button>
             </form>
@@ -178,4 +181,8 @@ window.CONTEO = {
 <script src="{{ asset('js/scan-filter.js') }}?v={{ filemtime(public_path('js/scan-filter.js')) }}"></script>
 <script src="{{ asset('js/barcode.js') }}?v={{ filemtime(public_path('js/barcode.js')) }}"></script>
 <script src="{{ asset('js/conteo.js') }}?v={{ filemtime(public_path('js/conteo.js')) }}"></script>
+@can('lotes.crear')
+<script src="{{ asset('js/lote-ocr.js') }}?v={{ filemtime(public_path('js/lote-ocr.js')) }}"></script>
+<script src="{{ asset('js/lote-camara.js') }}?v={{ filemtime(public_path('js/lote-camara.js')) }}"></script>
+@endcan
 @endpush

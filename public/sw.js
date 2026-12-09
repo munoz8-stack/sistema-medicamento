@@ -3,12 +3,12 @@
  * - Páginas: red primero; si no hay conexión se usa la última copia (p. ej. la pantalla de escaneo).
  * - Datos de conteo: NO se cachean aquí; la cola de operaciones vive en IndexedDB y se sincroniza desde la página.
  */
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.2.0';
 const ESTATICOS = 'estaticos-' + VERSION;
 const PAGINAS = 'paginas-v1';
 const BASE = new URL('./', self.registration.scope).href;
 const PRECARGA = [
-    'css/app.css', 'js/app.js', 'js/barcode.js', 'js/scan-filter.js', 'js/conteo.js',
+    'css/app.css', 'js/app.js', 'js/barcode.js', 'js/scan-filter.js', 'js/conteo.js', 'js/lote-ocr.js', 'js/lote-camara.js',
     'vendor/zxing.min.js', 'vendor/chart.umd.min.js', 'manifest.json',
     'icons/icon-192.png', 'icons/icon-512.png', 'offline',
 ].map(r => BASE + r);
@@ -22,7 +22,7 @@ self.addEventListener('activate', e => {
         .then(() => self.clients.claim()));
 });
 
-const esEstatico = url => /\.(css|js|png|svg|ico|json|woff2?)$/.test(url.pathname) && !url.pathname.endsWith('sw.js');
+const esEstatico = url => /\.(css|js|png|svg|ico|json|woff2?|gz)$/.test(url.pathname) && !url.pathname.endsWith('sw.js');
 // Páginas que conviene tener disponibles sin conexión
 const paginaCacheable = url => /\/inventarios\/\d+\/escanear$/.test(url.pathname) || url.href === BASE || /\/escanear$/.test(url.pathname);
 

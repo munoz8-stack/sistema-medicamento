@@ -17,7 +17,11 @@
             <button class="btn-icono" type="button" data-cerrar aria-label="Cerrar">✕</button></div>
           <div class="escaner" id="escCampoVisor"><video id="escCampoVideo" playsinline muted></video><div class="guia"></div>
             <div class="mensaje" id="escCampoMensaje">Iniciando cámara…</div></div>
-          <p class="texto-sec" style="margin:.6rem 0 0">Apunte al código de barras de la caja y manténgala quieta.</p>
+          <div class="controles-escaner">
+            <button class="btn btn-claro oculto" type="button" id="escCampoZoom">Zoom 1x</button>
+            <button class="btn btn-claro oculto" type="button" id="escCampoLuz">Linterna</button>
+          </div>
+          <p class="texto-sec" style="margin:0">Ponga el código dentro del recuadro a unos 15–20 cm. Si se ve borroso, aleje la caja y use el zoom.</p>
           <div class="error-campo oculto" id="escCampoError" role="alert"></div>
           <button class="btn btn-claro btn-bloque" type="button" data-cerrar style="margin-top:.75rem">Cancelar</button>
         </div>
@@ -29,7 +33,7 @@
     function mostrarError(t) { error.textContent = t; error.classList.remove('oculto'); }
 
     function cerrar() {
-        if (escaner) escaner.detener();
+        if (escaner) { escaner.detener(); escaner.zoom = 1; document.getElementById('escCampoZoom').textContent = 'Zoom 1x'; }
         modal.classList.remove('abierto');
     }
     modal.addEventListener('click', e => { if (e.target.closest('[data-cerrar]') || e.target === modal) cerrar(); });
@@ -44,14 +48,19 @@
             mostrarError(window.isSecureContext ? 'Este navegador no permite usar la cámara.' : 'La cámara requiere HTTPS. Abra el sistema con https:// o escriba el código.');
             return;
         }
-        // 3 lecturas iguales seguidas: mayor seguridad al registrar un código nuevo
-        filtro = new ScanFilter({ confirmaciones: 3, pausaMs: 1500 });
+        // 2 lecturas iguales + dígito de control válido
+        filtro = new ScanFilter({ confirmaciones: 2, pausaMs: 1500 });
         escaner = escaner || new Barcode.Escaner(document.getElementById('escCampoVideo'), {
             alLeer: alLeer,
             alEstado: t => document.getElementById('escCampoMensaje').textContent = t,
         });
-        try { await escaner.iniciar(); }
-        catch (e) { mostrarError(Barcode.mensajeErrorCamara(e)); }
+        try {
+            await escaner.iniciar();
+            setTimeout(() => {
+                document.getElementById('escCampoZoom').classList.toggle('oculto', !escaner.tieneZoom());
+                document.getElementById('escCampoLuz').classList.toggle('oculto', !escaner.tieneLinterna());
+            }, 600);
+        } catch (e) { mostrarError(Barcode.mensajeErrorCamara(e)); }
     }
 
     function alLeer(texto, formato) {
@@ -67,6 +76,9 @@
         APP.toast('Código leído: ' + v.codigo, 'ok');
         destino.focus();
     }
+
+    document.getElementById('escCampoZoom').addEventListener('click', async e => { e.target.textContent = 'Zoom ' + (await escaner.alternarZoom()) + 'x'; });
+    document.getElementById('escCampoLuz').addEventListener('click', async e => { e.target.classList.toggle('btn-amarillo', await escaner.alternarLinterna()); });
 
     botones.forEach(b => b.addEventListener('click', () => {
         const input = document.getElementById(b.dataset.escanearEn);

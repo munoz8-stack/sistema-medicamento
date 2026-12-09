@@ -507,7 +507,7 @@
             S.camaraActiva = true; filtro.reiniciar();
             $('escanerInicio').classList.add('oculto'); $('escaner').classList.remove('pausado');
             $('btnPausa').disabled = false; $('btnPausa').querySelector('span').textContent = 'Pausar';
-            setTimeout(() => { $('btnLinterna').disabled = !escaner.tieneLinterna(); }, 800);
+            setTimeout(() => { $('btnLinterna').disabled = !escaner.tieneLinterna(); $('btnZoom').disabled = !escaner.tieneZoom(); }, 800);
         } catch (e) {
             $('escanerInicio').innerHTML = `<div><p>${esc(Barcode.mensajeErrorCamara(e))}</p><p class="texto-sec">Puede escribir el código manualmente debajo.</p>
                 <button class="btn btn-claro" type="button" onclick="location.reload()">Reintentar</button></div>`;
@@ -516,10 +516,15 @@
     function detenerCamara() {
         escaner.detener(); S.camaraActiva = false;
         $('escaner').classList.add('pausado'); $('btnPausa').querySelector('span').textContent = 'Reanudar'; $('btnLinterna').disabled = true;
+        $('btnZoom').disabled = true; escaner.zoom = 1; $('btnZoom').textContent = 'Zoom 1x';
     }
     $('btnIniciar').addEventListener('click', iniciarCamara);
     $('btnPausa').addEventListener('click', () => S.camaraActiva ? detenerCamara() : iniciarCamara());
     $('btnLinterna').addEventListener('click', async () => { const on = await escaner.alternarLinterna(); $('btnLinterna').classList.toggle('btn-amarillo', on); });
+    $('btnZoom').addEventListener('click', async () => { $('btnZoom').textContent = 'Zoom ' + (await escaner.alternarZoom()) + 'x'; });
+    // La lectura de lote/vencimiento usa la misma cámara: se libera mientras está abierta
+    document.addEventListener('lotecamara:abrir', () => { if (S.camaraActiva) { detenerCamara(); S.reanudarTrasLote = true; } });
+    document.addEventListener('lotecamara:cerrar', () => { if (S.reanudarTrasLote) { S.reanudarTrasLote = false; iniciarCamara(); } });
     $('btnDeshacer').addEventListener('click', deshacer);
     $('formManual').addEventListener('submit', e => {
         e.preventDefault();

@@ -74,6 +74,13 @@ Configure el correo en `.env` (`MAIL_MAILER=smtp`, `MAIL_HOST`, etc.). Con `MAIL
 - En el servidor, cada lectura lleva un `uuid` único: si llega dos veces (reintentos, reconexión), no se vuelve a contar.
 - El botón **Deshacer último** revierte la última lectura.
 
+### Lote y vencimiento con la cámara
+- En **Registrar lote** y en el diálogo *Registrar un lote nuevo* del conteo, el botón **Leer lote y vencimiento con la cámara** reconoce el texto impreso en la caja (`LOTE 2022476`, `VCTO 02.2029`, `F. VENC.`, `EXP`, `FAB`, `MFG`…) con Tesseract.js, en el propio celular. Ningún dato sale del dispositivo.
+- Si la caja trae un código cuadrado **GS1 DataMatrix**, se lee de ahí: lote (AI 10), vencimiento (AI 17) y fabricación (AI 11).
+- Un dato solo se propone si se leyó igual en dos variantes de imagen distintas y con confianza suficiente. Si no se logra, queda vacío para escribirlo a mano: nunca se inventa.
+- Si el envase indica solo mes y año, el vencimiento se toma como el último día de ese mes. Antes de copiar los datos al formulario el usuario los revisa, y siempre puede corregirlos.
+- La primera vez se descargan unos 7 MB (`public/vendor/ocr`); después funciona sin conexión.
+
 ### Funcionamiento sin conexión
 - La pantalla de conteo, los recursos estáticos y el catálogo (códigos → presentaciones → lotes) quedan guardados en el celular.
 - Cada escaneo o caja abierta se guarda primero en IndexedDB y se envía al servidor. Si no hay conexión, queda en cola y la pantalla muestra cuántas operaciones están pendientes.
@@ -130,6 +137,7 @@ Restricciones relevantes: `total_unidades = cajas_cerradas × unidades_por_caja 
 ```bash
 php artisan test                    # usa la BD farmacia_inventario_test (ver phpunit.xml)
 node tests/js/scan-filter.test.cjs  # filtro de lecturas repetidas de la cámara
+node tests/js/lote-ocr.test.cjs     # lectura de lote/vencimiento (texto y GS1)
 ```
 
 Casos obligatorios cubiertos (`tests/Feature/InventarioFlujoTest.php`):

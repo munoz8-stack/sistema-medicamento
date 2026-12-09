@@ -19,6 +19,8 @@
             </select>
         </div>
     @endif
+    <button type="button" class="btn btn-verde btn-bloque btn-camara-lote" data-leer-lote data-lote="numero_lote" data-vence="fecha_vencimiento" data-fab="fecha_fabricacion">
+        <x-icono n="camara"/>Leer lote y vencimiento con la cámara</button>
     <div class="fila-form tres">
         <div class="campo"><label for="numero_lote" class="req">Número de lote</label>
             <input id="numero_lote" name="numero_lote" class="input mono" value="{{ old('numero_lote', $lote->numero_lote) }}" required maxlength="60" autocapitalize="characters"></div>
@@ -44,3 +46,9 @@
         <a class="btn btn-claro btn-grande" href="{{ $editando ? route('lotes.show', $lote) : route('lotes.index') }}">Cancelar</a></div>
 </form>
 @endsection
+@push('scripts')
+<script src="{{ asset('vendor/zxing.min.js') }}"></script>
+<script src="{{ asset('js/barcode.js') }}?v={{ filemtime(public_path('js/barcode.js')) }}"></script>
+<script src="{{ asset('js/lote-ocr.js') }}?v={{ filemtime(public_path('js/lote-ocr.js')) }}"></script>
+<script src="{{ asset('js/lote-camara.js') }}?v={{ filemtime(public_path('js/lote-camara.js')) }}"></script>
+@endpush

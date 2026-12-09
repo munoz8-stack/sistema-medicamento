@@ -371,3 +371,15 @@ textarea.input { min-height: 90px; resize: vertical; }
 .input-con-boton .btn { flex: none; padding-inline: .85rem; }
 @media (max-width: 400px) { .input-con-boton .solo-texto { display: none; } }
 .buscador > .ayuda { flex-basis: 100%; margin-top: -.2rem; }
+
+/* Lectura de lote y vencimiento con la cámara */
+#modalLoteCamara { z-index: 90; }
+.escaner-texto .guia { inset: 20% 6%; }
+.escaner-texto .guia::after { display: none; }
+.lc-datos { display: grid; grid-template-columns: auto 1fr; gap: .3rem .8rem; margin: .75rem 0 .25rem; padding: .7rem .85rem; background: var(--fondo, #f3f6fa); border-radius: 12px; }
+.lc-datos dt { color: #5b6b7c; font-size: .88rem; }
+.lc-datos dd { margin: 0; font-weight: 700; font-size: 1.05rem; }
+.lc-texto pre { white-space: pre-wrap; font-size: .78rem; max-height: 8rem; overflow: auto; background: #f3f6fa; padding: .5rem; border-radius: 8px; margin: .35rem 0 0; }
+.lc-texto summary { cursor: pointer; font-size: .85rem; color: #5b6b7c; }
+.input.leido-camara { border-color: var(--verde, #14915f); background: #effaf5; }
+.btn-camara-lote { margin-bottom: .9rem; }
