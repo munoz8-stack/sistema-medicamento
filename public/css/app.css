@@ -364,3 +364,10 @@ textarea.input { min-height: 90px; resize: vertical; }
   .tab { padding: 0 .45rem; font-size: .84rem; gap: .25rem; }
   .tab .icono { display: none; }
 }
+
+/* Campo de código con botón de escaneo */
+.input-con-boton { display: flex; gap: .45rem; align-items: stretch; flex: 1 1 260px; }
+.input-con-boton .input { flex: 1; min-width: 0; }
+.input-con-boton .btn { flex: none; padding-inline: .85rem; }
+@media (max-width: 400px) { .input-con-boton .solo-texto { display: none; } }
+.buscador > .ayuda { flex-basis: 100%; margin-top: -.2rem; }

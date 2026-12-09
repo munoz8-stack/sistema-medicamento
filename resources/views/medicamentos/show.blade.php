@@ -67,7 +67,7 @@
     </div>
     @can('medicamentos.gestionar')
     <form method="POST" action="{{ route('codigos.store', $p) }}" class="buscador">@csrf
-        <input class="input mono" name="codigo" placeholder="Agregar código EAN/GTIN" maxlength="48" inputmode="numeric" required>
+        @include('partials.escanear-campo', ['id' => 'codigo-'.$p->id, 'name' => 'codigo', 'placeholder' => 'Agregar código EAN/GTIN', 'requerido' => true])
         <button class="btn btn-claro" type="submit"><x-icono n="mas"/>Agregar código</button>
     </form>
     @endcan
@@ -108,10 +108,10 @@
     <h2>Agregar otra presentación</h2>
     <p class="texto-sec">Un mismo medicamento puede venir en cajas de distinto contenido. Cada presentación tiene su propio código de barras.</p>
     <form method="POST" action="{{ route('presentaciones.store', $medicamento) }}">@csrf
-        <div class="fila-form tres">
+        <div class="fila-form">
             <div class="campo"><label class="req">Presentación</label><input class="input" name="descripcion" required maxlength="150" placeholder="Ej.: Caja x 10 blísteres x 10"></div>
             <div class="campo"><label class="req">Unidades por caja</label><input class="input" type="number" min="1" name="unidades_por_caja" required inputmode="numeric"></div>
-            <div class="campo"><label>Código de barras</label><input class="input mono" name="codigo_barras" maxlength="48" inputmode="numeric"></div>
+            <div class="campo"><label for="codigo-nueva">Código de barras</label>@include('partials.escanear-campo', ['id' => 'codigo-nueva', 'name' => 'codigo_barras'])</div>
         </div>
         <button class="btn btn-verde" type="submit"><x-icono n="mas"/>Agregar presentación</button>
     </form>

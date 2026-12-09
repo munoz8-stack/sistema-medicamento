@@ -63,7 +63,7 @@
 
     @if (! $editando)
         <h2>Presentación comercial y código de barras</h2>
-        <div class="fila-form tres">
+        <div class="fila-form">
             <div class="campo">
                 <label for="presentacion" class="req">Presentación</label>
                 <input id="presentacion" name="presentacion" class="input" value="{{ old('presentacion') }}" required maxlength="150" placeholder="Ej.: Caja x 100 tabletas">
@@ -74,7 +74,7 @@
             </div>
             <div class="campo @error('codigo_barras') con-error @enderror">
                 <label for="codigo_barras">Código de barras (GTIN/EAN)</label>
-                <input id="codigo_barras" name="codigo_barras" class="input mono" value="{{ old('codigo_barras', $codigo) }}" maxlength="48" inputmode="numeric">
+                @include('partials.escanear-campo', ['id' => 'codigo_barras', 'name' => 'codigo_barras', 'valor' => old('codigo_barras', $codigo)])
                 @error('codigo_barras')<div class="error-campo">{{ $message }}</div>@enderror
             </div>
         </div>
